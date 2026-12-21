@@ -19,7 +19,11 @@ public class ChatController {
     @PostMapping("/chat")
     public ChatResponse chat(@RequestBody ChatRequest request) {
 
-        String answer = chatService.chat(request.message());
+        String answer = chatService.chat(
+                request.message(),
+                request.conversationId()
+        );
+
         return new ChatResponse(answer);
     }
 }
