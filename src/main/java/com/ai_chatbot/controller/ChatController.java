@@ -4,6 +4,7 @@ import com.ai_chatbot.dto.ChatRequest;
 import com.ai_chatbot.dto.ChatResponse;
 import com.ai_chatbot.service.ChatService;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -17,7 +18,7 @@ public class ChatController {
     }
 
     @PostMapping("/chat")
-    public ChatResponse chat(@RequestBody ChatRequest request) {
+    public ChatResponse chat(@Valid @RequestBody ChatRequest request) {
 
         String answer = chatService.chat(
                 request.message(),
