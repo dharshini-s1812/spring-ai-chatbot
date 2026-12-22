@@ -1,0 +1,208 @@
+
+/* GLOBAL */
+
+.app-root {
+    -fx-background-color: #111318;
+    -fx-font-family: "Segoe UI";
+}
+
+.label {
+    -fx-text-fill: #e8e9ef;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    -fx-background-color: #171920;
+    -fx-border-color: transparent #292c35 transparent transparent;
+}
+
+.logo {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e9e7f5;
+}
+
+.muted-text {
+    -fx-text-fill: #858995;
+    -fx-font-size: 12px;
+}
+
+.primary-button {
+    -fx-background-color: #7768b8;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-background-radius: 9px;
+    -fx-padding: 13px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #8979ce;
+}
+
+.section-label {
+    -fx-text-fill: #747987;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.history-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #b8bbc7;
+    -fx-font-size: 13px;
+    -fx-padding: 12px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.history-item:hover {
+    -fx-background-color: #252832;
+}
+
+/* STATUS */
+
+.status-label {
+    -fx-text-fill: #82c9a6;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+/* HEADER */
+
+.header {
+    -fx-background-color: #111318;
+    -fx-border-color: transparent transparent #292c35 transparent;
+}
+
+.header-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.model-label {
+    -fx-background-color: #20232c;
+    -fx-text-fill: #b8a9e9;
+    -fx-padding: 9px 13px;
+    -fx-background-radius: 20px;
+    -fx-font-size: 11px;
+}
+
+/* CHAT AREA */
+
+.chat-container {
+    -fx-background-color: #111318;
+}
+
+.chat-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.chat-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 7px;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #3b3e49;
+    -fx-background-radius: 10px;
+}
+
+/* WELCOME */
+
+.welcome-icon {
+    -fx-font-size: 38px;
+    -fx-text-fill: #a99adf;
+}
+
+.welcome-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.welcome-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #9296a2;
+    -fx-text-alignment: center;
+}
+
+.feature-card {
+    -fx-background-color: #191c24;
+    -fx-border-color: #2c303b;
+    -fx-border-radius: 11px;
+    -fx-background-radius: 11px;
+}
+
+.feature-card:hover {
+    -fx-background-color: #20232d;
+    -fx-border-color: #7669a9;
+}
+
+.feature-icon {
+    -fx-font-size: 19px;
+    -fx-text-fill: #a99adf;
+}
+
+.feature-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.feature-card .muted-text {
+    -fx-font-size: 11px;
+}
+
+/* COMPOSER */
+
+.composer {
+    -fx-background-color: #1b1e27;
+    -fx-border-color: #353947;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-min-height: 65px;
+}
+
+
+.composer:focused-within {
+    -fx-border-color: #8171bc;
+}
+
+.message-input {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e8e9ef;
+    -fx-prompt-text-fill: #747987;
+    -fx-font-size: 14px;
+    -fx-border-color: transparent;
+    -fx-highlight-fill: #7768b8;
+}
+
+.send-button {
+    -fx-background-color: #7768b8;
+    -fx-text-fill: white;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-min-width: 42px;
+    -fx-min-height: 42px;
+    -fx-background-radius: 11px;
+    -fx-cursor: hand;
+}
+
+.send-button:hover {
+    -fx-background-color: #9382d4;
+}
+
+/* USER MESSAGE */
+
+.user-bubble {
+    -fx-background-color: #343044;
+    -fx-text-fill: #f0edf9;
+    -fx-background-radius: 13px 13px 3px 13px;
+    -fx-padding: 13px 17px;
+    -fx-font-size: 14px;
+}
