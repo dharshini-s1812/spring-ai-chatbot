@@ -119,6 +119,7 @@ public class ChatView {
         container.setPadding(new Insets(30, 55, 20, 55));
 
         messages.setAlignment(Pos.CENTER);
+        messages.setFillWidth(true);
         messages.setPadding(new Insets(30));
 
         VBox welcome = createWelcome();
@@ -245,6 +246,7 @@ public class ChatView {
     }
 
 
+
     private void sendMessage() {
 
         String message = messageInput.getText().trim();
@@ -257,27 +259,83 @@ public class ChatView {
                 node -> node.getStyleClass().contains("welcome-content")
         );
 
-        messages.getChildren().add(createMessage(message));
+        messages.getChildren().add(
+                createMessage(message, true)
+        );
 
         messageInput.clear();
 
-        scrollPane.setVvalue(1.0);
+        scrollToBottom();
     }
 
-    private Node createMessage(String message) {
+    // Reusable message component
+    private HBox createMessage(String text, boolean isUser) {
 
-        HBox row = new HBox();
-        row.setAlignment(Pos.CENTER_RIGHT);
+        HBox row = new HBox(12);
+        row.setMaxWidth(Double.MAX_VALUE);
+        row.setAlignment(
+                isUser ? Pos.CENTER_RIGHT : Pos.CENTER_LEFT
+        );
 
-        Label bubble = new Label(message);
-        bubble.getStyleClass().add("user-bubble");
+        VBox messageContainer = new VBox(6);
+        messageContainer.setMaxWidth(600);
+
+        Label sender = new Label(
+                isUser ? "You" : "AURA"
+        );
+        sender.getStyleClass().add("message-sender");
+
+        Label bubble = new Label(text);
+        bubble.getStyleClass().add(
+                isUser ? "user-bubble" : "ai-bubble"
+        );
         bubble.setWrapText(true);
-        bubble.setMaxWidth(550);
+        bubble.setMaxWidth(600);
 
-        row.getChildren().add(bubble);
+        Label time = new Label(
+                java.time.LocalTime.now()
+                        .format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a"))
+        );
+        time.getStyleClass().add("message-time");
+
+        messageContainer.getChildren().addAll(
+                sender, bubble, time
+        );
+
+        if (isUser) {
+            row.getChildren().add(messageContainer);
+        } else {
+            Label avatar = new Label("✳");
+            avatar.getStyleClass().add("ai-avatar");
+
+            row.getChildren().addAll(
+                    avatar, messageContainer
+            );
+        }
 
         return row;
     }
+
+    // This will be called when the backend returns an AI response
+    public void appendAssistantMessage(String response) {
+
+        messages.getChildren().removeIf(
+                node -> node.getStyleClass().contains("welcome-content")
+        );
+
+        messages.getChildren().add(
+                createMessage(response, false)
+        );
+
+        scrollToBottom();
+    }
+
+    private void scrollToBottom() {
+        javafx.application.Platform.runLater(() -> {
+            scrollPane.setVvalue(1.0);
+        });
+    }
+
 
     private void clearChat() {
         messages.getChildren().clear();

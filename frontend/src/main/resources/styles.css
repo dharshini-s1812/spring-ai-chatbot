@@ -206,3 +206,46 @@
     -fx-padding: 13px 17px;
     -fx-font-size: 14px;
 }
+
+
+/* MESSAGE SYSTEM */
+
+.message-sender {
+    -fx-text-fill: #aaa9b7;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.message-time {
+    -fx-text-fill: #686c78;
+    -fx-font-size: 10px;
+}
+
+.user-bubble {
+    -fx-background-color: #343044;
+    -fx-text-fill: #f0edf9;
+    -fx-background-radius: 13px 13px 3px 13px;
+    -fx-padding: 13px 17px;
+    -fx-font-size: 14px;
+}
+
+.ai-bubble {
+    -fx-background-color: #1c2029;
+    -fx-border-color: #303440;
+    -fx-border-radius: 3px 13px 13px 13px;
+    -fx-background-radius: 3px 13px 13px 13px;
+    -fx-text-fill: #e4e5eb;
+    -fx-padding: 15px 18px;
+    -fx-font-size: 14px;
+}
+
+.ai-avatar {
+    -fx-background-color: #292538;
+    -fx-background-radius: 50%;
+    -fx-text-fill: #b9a9ed;
+    -fx-font-size: 18px;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-alignment: center;
+}
+
