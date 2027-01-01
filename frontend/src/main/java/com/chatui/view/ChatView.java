@@ -6,6 +6,10 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import com.chatui.ChatApiClient;
+import javafx.application.Platform;
+import javafx.scene.control.Alert;
+import java.util.concurrent.CompletableFuture;
 
 public class ChatView {
 
@@ -13,6 +17,9 @@ public class ChatView {
     private final VBox messages = new VBox(18);
     private final TextField messageInput = new TextField();
     private final ScrollPane scrollPane = new ScrollPane();
+    private final ChatApiClient apiClient = new ChatApiClient();
+    private String conversationId = null;
+    private boolean requestInProgress = false;
 
     public ChatView() {
         root.getStyleClass().add("app-root");
@@ -249,6 +256,10 @@ public class ChatView {
 
     private void sendMessage() {
 
+        if (requestInProgress) {
+            return;
+        }
+
         String message = messageInput.getText().trim();
 
         if (message.isEmpty()) {
@@ -259,13 +270,54 @@ public class ChatView {
                 node -> node.getStyleClass().contains("welcome-content")
         );
 
-        messages.getChildren().add(
-                createMessage(message, true)
-        );
+        messages.getChildren().add(createMessage(message, true));
 
         messageInput.clear();
-
         scrollToBottom();
+
+        requestInProgress = true;
+        messageInput.setDisable(true);
+
+        String currentConversationId = conversationId;
+
+        CompletableFuture
+                .supplyAsync(() -> {
+                    try {
+                        return apiClient.sendMessage(
+                                message,
+                                currentConversationId
+                        );
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                })
+                .thenAccept(result -> Platform.runLater(() -> {
+
+                    conversationId = result.conversationId();
+
+                    appendAssistantMessage(result.answer());
+
+                    requestInProgress = false;
+                    messageInput.setDisable(false);
+                    messageInput.requestFocus();
+                }))
+                .exceptionally(error -> {
+
+                    Platform.runLater(() -> {
+                        requestInProgress = false;
+                        messageInput.setDisable(false);
+
+                        Alert alert = new Alert(Alert.AlertType.ERROR);
+                        alert.setTitle("Connection Error");
+                        alert.setHeaderText("Unable to contact AURA");
+                        alert.setContentText(error.getCause() != null
+                                ? error.getCause().getMessage()
+                                : error.getMessage());
+                        alert.showAndWait();
+                    });
+
+                    return null;
+                });
     }
 
     // Reusable message component
@@ -337,7 +389,68 @@ public class ChatView {
     }
 
 
+    public void loadConversation(String id) {
+
+        if (requestInProgress || id == null || id.isBlank()) {
+            return;
+        }
+
+        requestInProgress = true;
+
+        CompletableFuture
+                .supplyAsync(() -> {
+                    try {
+                        return apiClient.getHistory(id);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                })
+                .thenAccept(history -> Platform.runLater(() -> {
+
+                    conversationId = id;
+                    messages.getChildren().clear();
+
+                    if (history.isEmpty()) {
+                        messages.getChildren().add(createWelcome());
+                    } else {
+                        for (ChatApiClient.ChatMessage message : history) {
+                            messages.getChildren().add(
+                                    createMessage(
+                                            message.content(),
+                                            message.role().equals("user")
+                                    )
+                            );
+                        }
+                    }
+
+                    scrollToBottom();
+                    requestInProgress = false;
+                }))
+                .exceptionally(error -> {
+                    Platform.runLater(() -> {
+                        requestInProgress = false;
+
+                        Alert alert = new Alert(Alert.AlertType.ERROR);
+                        alert.setTitle("History Error");
+                        alert.setHeaderText("Unable to load conversation history");
+                        alert.setContentText(error.getCause() != null
+                                ? error.getCause().getMessage()
+                                : error.getMessage());
+                        alert.showAndWait();
+                    });
+
+                    return null;
+                });
+    }
+
     private void clearChat() {
+
+        if (requestInProgress) {
+            return;
+        }
+
+        conversationId = null;
+
         messages.getChildren().clear();
         messages.getChildren().add(createWelcome());
     }
